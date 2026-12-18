@@ -313,5 +313,6 @@ module.exports = {
   syncAllRooms,
   // Export pour les tests unitaires
   parisOffsetMinutes,
+  parseIcsDate,
   toParis,
 }
