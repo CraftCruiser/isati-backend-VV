@@ -29,7 +29,7 @@ La liste complète, avec ce qui est fait et ce qui reste à faire, est dans [doc
 | ----------- | -------------------------------------------------------------------------------------- | ------------------------------- | ------------------- |
 | Unitaire    | Les calculs isolés : horaires des salles, délai entre deux changements de pseudo       | Vitest                          | Fait (89 tests)     |
 | Intégration | Les règles du serveur : comptes, mails, salles, organigramme, WEI, tâches automatiques | Vitest, SDK PocketBase, Mailpit | Fait (42 tests)     |
-| Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                   | Vitest, SDK PocketBase          | En cours (20 tests) |
+| Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                   | Vitest, SDK PocketBase          | Fait (28 tests)     |
 
 Tous les tests se font en local, **jamais sur isati.org**.
 

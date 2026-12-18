@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from "vitest"
-import { adminClient, newClient, PASSWORD, uniqueName, userClient } from "../helpers/pb.js"
+import { adminClient, getAdminRole, newClient, PASSWORD, uniqueName, userClient } from "../helpers/pb.js"
 
 const dansJours = (jours) => new Date(Date.now() + jours * 24 * 60 * 60 * 1000).toISOString()
 
@@ -8,13 +8,7 @@ let roleAdmin
 
 beforeAll(async () => {
   admin = await adminClient()
-  const policy = await admin.collection("policies").create({ action: "all", resource: "all" })
-  roleAdmin = await admin.collection("roles").create({
-    code: "admin",
-    label: "Admin",
-    color: "#1055c9",
-    policies: [policy.id],
-  })
+  roleAdmin = await getAdminRole(admin)
 })
 
 describe("à l'inscription", () => {

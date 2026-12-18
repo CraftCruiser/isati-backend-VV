@@ -42,3 +42,13 @@ export async function userClient(admin, champs = {}) {
   await pb.collection("users").authWithPassword(email, PASSWORD)
   return pb
 }
+
+
+// Rôle qui a tous les droits du site. Il est partagé, car une permission ne peut exister qu'une fois.
+export async function getAdminRole(admin) {
+  const [existant] = await admin.collection("roles").getFullList({ filter: 'code = "admin"' })
+  if (existant) return existant
+
+  const policy = await admin.collection("policies").create({ action: "all", resource: "all" })
+  return admin.collection("roles").create({ code: "admin", label: "Admin", color: "#1055c9", policies: [policy.id] })
+}
