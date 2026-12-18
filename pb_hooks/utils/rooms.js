@@ -312,6 +312,7 @@ function syncAllRooms() {
 module.exports = { 
   syncAllRooms,
   // Export pour les tests unitaires
+  mergeCourses,
   parisOffsetMinutes,
   parseIcsDate,
   toParis,
