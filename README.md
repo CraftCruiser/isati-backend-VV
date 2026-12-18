@@ -23,11 +23,11 @@ Le projet est séparé en deux dépôts :
 
 ## Les tests
 
-La liste complète, la raison de chaque test et les tests à faire à la main sont dans [docs/test.md](docs/test.md).
+La liste complète, avec ce qui est fait et ce qui reste à faire, est dans [docs/test.md](docs/test.md).
 
 | Type        | Ce que l'on veut vérifier                                                                    | Outils                          | État    |
 | ----------- | -------------------------------------------------------------------------------------------- | ------------------------------- | ------- |
-| Unitaire    | Les calculs isolés : horaires des salles, délai entre deux changements de pseudo             | Vitest                          | À faire |
+| Unitaire    | Les calculs isolés : horaires des salles, délai entre deux changements de pseudo             | Vitest                          | En cours (9 tests) |
 | Intégration | Les règles du serveur : comptes, permissions, WEI, salles, organigramme, mails, tâches       | Vitest, SDK PocketBase, Mailpit | À faire |
 | Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                         | Vitest, OWASP ZAP               | À faire |
 | Performance | Le serveur tient la charge quand tout le monde se connecte pendant le WEI                    | k6                              | À faire |
@@ -80,10 +80,14 @@ Deux valeurs sont écrites en dur dans le code : le rôle des chefs d'équipe do
 
 ## Lancer les tests
 
-Les tests automatiques du back ne sont pas encore écrits. En attendant :
+Les tests unitaires n'ont pas besoin du serveur, seulement de [Node.js](https://nodejs.org/) 24 ou plus récent :
 
-- les [tests à la main](docs/test.md#tester-à-la-main) se font avec PowerShell et un serveur local ;
-- les tests E2E de `isati-website-VV` utilisent déjà ce serveur (`npm run test:e2e` dans le dépôt du front).
+```sh
+npm install
+npm test
+```
+
+Les tests E2E de `isati-website-VV` utilisent aussi ce serveur (`npm run test:e2e` dans le dépôt du front).
 
 ## Organisation
 
@@ -98,6 +102,7 @@ pb_hooks/                    règles du serveur, un fichier par collection
 pb_migrations/               structure de la base
 pb_public/                   fichiers servis tels quels
 pb_data/                     base et fichiers envoyés (non versionné)
+tests/unit/                  tests unitaires
 docs/test.md                 liste des tests
 ```
 

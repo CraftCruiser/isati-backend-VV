@@ -1,9 +1,11 @@
 import { describe, it, expect } from "vitest"
-import { toParis } from "../../pb_hooks/utils/rooms.js"
+import { parisOffsetMinutes, toParis } from "../../pb_hooks/utils/rooms.js"
+
+const utc = (date) => Date.parse(date)
 
 describe("toParis : heure d'hiver et heure d'été", () => {
   it("en hiver, Paris = UTC + 1 h", () => {
-    const resultat = toParis(Date.parse("2026-01-15T12:00Z"))
+    const resultat = toParis(utc("2026-01-15T12:00Z"))
     expect(resultat).toEqual({ day: "2026-01-15", hour: "13:00" })
   })
 
@@ -28,7 +30,7 @@ describe("toParis : minute exacte du changement d'heure", () => {
   })
 })
 
-describe("parisOffsetMinutes : dates de chagement sur plusieurs années", () => {
+describe("parisOffsetMinutes : dates de changement sur plusieurs années", () => {
   it.each([
     ["2024-03-31T01:00Z", "2024-10-27T01:00Z"],
     ["2025-03-30T01:00Z", "2025-10-26T01:00Z"],
