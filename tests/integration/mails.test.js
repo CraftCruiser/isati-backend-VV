@@ -2,7 +2,6 @@ import { spawn } from "node:child_process"
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest"
 import { adminClient, createUser, newClient, PASSWORD } from "./helpers/pb.js"
 
-// Mailpit remplace Amazon SES : il garde les mails au lieu de les envoyer.
 const MAILPIT = "http://127.0.0.1:8026"
 const SMTP_PORT = 1026
 
@@ -29,7 +28,7 @@ const mailsDe = async (email) => {
   return (await res.json()).messages
 }
 
-// Attend le mail, puis récupère le jeton dans son lien.
+
 const jetonDuMail = async (email, lien) => {
   const [mail] = await vi.waitFor(async () => {
     const mails = await mailsDe(email)

@@ -39,6 +39,7 @@ export default async function setup({ provide }) {
 
   provide("pbUrl", URL)
   provide("pbAdmin", ADMIN)
+  provide("pbDataDir", dataDir)
 
   return async () => {
     server.kill()

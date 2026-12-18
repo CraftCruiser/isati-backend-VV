@@ -3,14 +3,14 @@ import { once } from "node:events"
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest"
 import { adminClient, newClient } from "./helpers/pb.js"
 
-// Faux serveur ADE : chaque test choisit sa réponse.
+
 let reponse
 const ade = createServer((_, res) => {
   res.statusCode = reponse.status
   res.end(reponse.body)
 })
 
-// Demain, car la synchronisation ne garde que les prochains jours.
+
 const demain = new Date(Date.now() + 24 * 60 * 60 * 1000).toLocaleDateString("fr-CA", { timeZone: "Europe/Paris" })
 
 const planning = (...cours) => [
@@ -43,7 +43,7 @@ afterAll(() => {
 
 const synchroniser = () => admin.send("/api/isati/sync-rooms", { method: "POST" })
 
-// Lecture sans être connecté, comme la page Salles.
+
 const salles = async () => {
   const rooms = await newClient().collection("rooms").getFullList({ sort: "name" })
   return rooms.map(({ name, edt }) => ({ name, edt }))
