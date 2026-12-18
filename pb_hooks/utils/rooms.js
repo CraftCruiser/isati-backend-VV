@@ -309,4 +309,9 @@ function syncAllRooms() {
   }
 }
 
-module.exports = { syncAllRooms }
+module.exports = { 
+  syncAllRooms,
+  // Export pour les tests unitaires
+  parisOffsetMinutes,
+  toParis,
+}
