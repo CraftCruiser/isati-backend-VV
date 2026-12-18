@@ -29,7 +29,7 @@ La liste complète, avec ce qui est fait et ce qui reste à faire, est dans [doc
 | ----------- | -------------------------------------------------------------------------------------------- | ------------------------------- | ------- |
 | Unitaire    | Les calculs isolés : horaires des salles, délai entre deux changements de pseudo             | Vitest                          | Fait (89 tests) |
 | Intégration | Les règles du serveur : comptes, permissions, WEI, salles, organigramme, mails, tâches       | Vitest, SDK PocketBase, Mailpit | À faire |
-| Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                         | Vitest, OWASP ZAP               | À faire |
+| Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                         | Vitest, SDK PocketBase          | À faire |
 | Performance | Le serveur tient la charge quand tout le monde se connecte pendant le WEI                    | k6                              | À faire |
 
 Les tests de sécurité et de performance se font en local ou sur un serveur de test, **jamais sur isati.org**.
@@ -44,7 +44,7 @@ En préparant les tests, nous avons essayé les règles à la main sur un serveu
 - les équipes, défis et lieux cachés peuvent être devinés avec un filtre de recherche ;
 - un lien `https://www.instagram.com/...` est refusé dans l'organigramme, alors que le formulaire du front le propose en exemple.
 
-Les autres sont marqués (BUG) dans [docs/test.md](docs/test.md). Comme pour le front, nous ne les corrigeons pas : chaque bug aura un test qui décrit le comportement attendu.
+Les autres sont dans [docs/test.md](docs/test.md). Comme pour le front, nous ne les corrigeons pas : chaque bug marqué (BUG) aura un test qui décrit le comportement attendu.
 
 ## Installation
 
