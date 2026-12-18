@@ -16,7 +16,7 @@ describe("toParis : heure d'hiver et heure d'été", () => {
   })
 })
 
-describe("toParis : minute exacte du chagement d'heure", () => {
+describe("toParis : minute exacte du changement d'heure", () => {
   it("passage à l'heure d'été (29 mars 2026)", () => {
     expect(toParis(utc("2026-03-29T00:59Z")).hour).toBe("01:59") 
     expect(toParis(utc("2026-03-29T01:00Z")).hour).toBe("03:00") 
@@ -25,5 +25,20 @@ describe("toParis : minute exacte du chagement d'heure", () => {
   it("passage à l'heure d'hiver (25 octobre 2026)", () => {
     expect(toParis(utc("2026-10-25T00:59Z")).hour).toBe("02:59") 
     expect(toParis(utc("2026-10-25T01:00Z")).hour).toBe("02:00") 
+  })
+})
+
+describe("parisOffsetMinutes : dates de chagement sur plusieurs années", () => {
+  it.each([
+    ["2024-03-31T01:00Z", "2024-10-27T01:00Z"],
+    ["2025-03-30T01:00Z", "2025-10-26T01:00Z"],
+    ["2026-03-29T01:00Z", "2026-10-25T01:00Z"],
+    ["2027-03-28T01:00Z", "2027-10-31T01:00Z"],
+  ])("été du %s au %s", (debutEte, debutHiver) => {
+    const minute = 60*1000
+    expect(parisOffsetMinutes(utc(debutEte) - minute)).toBe(60)
+    expect(parisOffsetMinutes(utc(debutEte))).toBe(120)
+    expect(parisOffsetMinutes(utc(debutHiver) - minute)).toBe(120)
+    expect(parisOffsetMinutes(utc(debutHiver))).toBe(60)
   })
 })
