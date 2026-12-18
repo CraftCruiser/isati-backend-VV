@@ -27,7 +27,7 @@ La liste complète, avec ce qui est fait et ce qui reste à faire, est dans [doc
 
 | Type        | Ce que l'on veut vérifier                                                                    | Outils                          | État    |
 | ----------- | -------------------------------------------------------------------------------------------- | ------------------------------- | ------- |
-| Unitaire    | Les calculs isolés : horaires des salles, délai entre deux changements de pseudo             | Vitest                          | En cours (50 tests) |
+| Unitaire    | Les calculs isolés : horaires des salles, délai entre deux changements de pseudo             | Vitest                          | Fait (89 tests) |
 | Intégration | Les règles du serveur : comptes, permissions, WEI, salles, organigramme, mails, tâches       | Vitest, SDK PocketBase, Mailpit | À faire |
 | Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                         | Vitest, OWASP ZAP               | À faire |
 | Performance | Le serveur tient la charge quand tout le monde se connecte pendant le WEI                    | k6                              | À faire |
