@@ -1,233 +1,115 @@
-<a id="readme-top"></a>
-
-[![Contributors][contributors-shield]][contributors-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![AGPL-3.0 License][license-shield]][license-url]
-[![LinkedIn][linkedin-shield]][linkedin-url]
-
-
-
-<br />
 <div align="center">
-  <a href="https://github.com/BDE-ISATI/isati-backend">
-    <img src="pb_public/logo_2026.png" alt="Logo" width="320" height="320">
-  </a>
-
-  <h3 align="center">ISATI Backend</h3>
-
-  <p align="center">
-    The backend of the website of ISATI, the student association of ESIR (University of Rennes).
-    <br />
-    <br />
-    <a href="https://isati.org">View Website</a>
-    &middot;
-    <a href="https://github.com/BDE-ISATI/isati-backend/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
-    &middot;
-    <a href="https://github.com/BDE-ISATI/isati-backend/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
-  </p>
+  <img src="pb_public/logo_2026.png" alt="Logo ISATI" width="160">
+  <h1>Backend ISATI : projet V&V</h1>
 </div>
 
+Ce dépôt est un fork du [backend du site du BDE ISATI](https://github.com/BDE-ISATI/isati-backend), l'association étudiante de l'ESIR. Nous l'utilisons pour notre projet de validation et vérification : le but est d'ajouter des tests à un serveur qui n'en avait aucun.
 
+## Le projet
 
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About the Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-        <li><a href="#configuration">Configuration</a></li>
-      </ul>
-    </li>
-    <li><a href="#useful-commands">Useful Commands</a></li>
-    <li><a href="#project-structure">Project Structure</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
-  </ol>
-</details>
+Le serveur gère les comptes, les permissions et surtout le **WEI** (week-end d'intégration) : inscriptions, équipes, défis, preuves et scores. Il fournit aussi l'**état des salles** de l'ESIR, lu dans l'emploi du temps ADE, et l'**organigramme** du BDE affiché sur la page d'accueil.
 
+Le projet est séparé en deux dépôts :
 
+| Dépôt                         | Rôle                                                     | Technologies                      |
+| ----------------------------- | -------------------------------------------------------- | --------------------------------- |
+| `isati-website-VV`            | Le front : ce que voit l'utilisateur                     | React, TypeScript, Vite, Tailwind |
+| `isati-backend-VV` (celui-ci) | Le back : données, comptes, permissions et règles du WEI | PocketBase, JavaScript            |
 
-## About the Project
+[PocketBase](https://pocketbase.io/) est un serveur tout-en-un : base SQLite, API et interface d'administration. Nos règles s'y ajoutent à deux endroits :
 
-Backend of the ISATI website, the student association of ESIR (University of Rennes).
+- les **règles d'accès** des collections (`pb_migrations/`) : qui peut lire ou écrire ;
+- les **hooks** (`pb_hooks/`) : du JavaScript exécuté à chaque requête ou à heure fixe.
 
-It is a [PocketBase](https://pocketbase.io/) server handling authentication, users, roles and permissions,
-file storage, rooms, clubs and the WEI. Business rules are enforced server-side by JavaScript hooks.
+## Les tests
 
-This repository holds the **backend only**. The frontend lives in
-[BDE-ISATI/isati-website](https://github.com/BDE-ISATI/isati-website).
+La liste complète, la raison de chaque test et les tests à faire à la main sont dans [docs/test.md](docs/test.md).
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+| Type        | Ce que l'on veut vérifier                                                                    | Outils                          | État    |
+| ----------- | -------------------------------------------------------------------------------------------- | ------------------------------- | ------- |
+| Unitaire    | Les calculs isolés : horaires des salles, délai entre deux changements de pseudo             | Vitest                          | À faire |
+| Intégration | Les règles du serveur : comptes, permissions, WEI, salles, organigramme, mails, tâches       | Vitest, SDK PocketBase, Mailpit | À faire |
+| Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                         | Vitest, OWASP ZAP               | À faire |
+| Performance | Le serveur tient la charge quand tout le monde se connecte pendant le WEI                    | k6                              | À faire |
 
+Les tests de sécurité et de performance se font en local ou sur un serveur de test, **jamais sur isati.org**.
 
+## Bugs trouvés
 
-### Built With
+En préparant les tests, nous avons essayé les règles à la main sur un serveur local. Les principaux bugs :
 
-* [![PocketBase][PocketBase]][PocketBase-url]
-* [![JavaScript][JavaScript]][JavaScript-url]
-* [![SQLite][SQLite]][SQLite-url]
+- un compte non vérifié peut être supprimé bien avant 24 h ;
+- le rôle de chef d'équipe n'est jamais retiré après le WEI ;
+- plusieurs preuves envoyées en même temps pour un même défi sont acceptées ;
+- les équipes, défis et lieux cachés peuvent être devinés avec un filtre de recherche ;
+- un lien `https://www.instagram.com/...` est refusé dans l'organigramme, alors que le formulaire du front le propose en exemple.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+Les autres sont marqués (BUG) dans [docs/test.md](docs/test.md). Comme pour le front, nous ne les corrigeons pas : chaque bug aura un test qui décrit le comportement attendu.
 
+## Installation
 
+1. Télécharger [PocketBase 0.39.11](https://github.com/pocketbase/pocketbase/releases/tag/v0.39.11) et mettre l'exécutable à la racine de ce dépôt (il n'est pas versionné).
+2. Créer un compte administrateur :
 
-## Getting Started
-
-### Prerequisites
-
-* The [PocketBase](https://github.com/pocketbase/pocketbase/releases) 0.39.x binary for your OS
-  (it is not versioned in this repository)
-
-### Installation
-
-1. Clone the repo
    ```sh
-   git clone https://github.com/BDE-ISATI/isati-backend.git
-   cd isati-backend
+   ./pocketbase superuser upsert admin@example.com motdepasse123
    ```
-2. Download PocketBase and put the `pocketbase` (or `pocketbase.exe`) binary at the root of the project
-3. Start the server (migrations in `pb_migrations/` are applied automatically)
+
+3. Démarrer le serveur, qui crée la base au premier lancement :
+
    ```sh
-   ./pocketbase serve
+   ./pocketbase serve --automigrate=false
    ```
-4. Create a superuser
-   ```sh
-   ./pocketbase superuser upsert you@example.com yourpassword
-   ```
-5. Open the admin dashboard at [http://127.0.0.1:8090/_/](http://127.0.0.1:8090/_/)
+
+L'API répond sur http://127.0.0.1:8090 et l'administration est sur http://127.0.0.1:8090/_/.
+
+`--automigrate=false` évite de créer un fichier dans `pb_migrations/` si l'on touche au schéma depuis l'administration. Il faut retirer cette option pour modifier le schéma volontairement.
 
 ### Configuration
 
-There is no `.env` file: the server is configured from the admin dashboard (**Settings**).
+Il n'y a pas de fichier `.env` : tout se règle dans l'administration. La base de départ est vide, sans rôle ni permission.
 
-| Setting               | Description                                                     |
-| --------------------- | --------------------------------------------------------------- |
-| Application URL       | Public URL of the frontend, used in email links                 |
-| Mail settings (SMTP)  | Required for email verification and password reset              |
-| `listRooms` records   | Configuration used by the room synchronisation job              |
+| Réglage                       | Utilité                                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------------------- |
+| Settings > Mail settings      | Serveur d'envoi des mails. En local : Mailpit, hôte `127.0.0.1`, port `1025`                |
+| Settings > Application        | Adresse du site (pour les liens des mails) et limite du nombre de requêtes                  |
+| Collection `room_sync_config` | Un seul enregistrement : `ics_url` (lien ADE) et `room_names`, par exemple `["B2", "B10"]`  |
+| Collections `policies`, `roles` | Une permission est une `action` sur une `resource`. Un rôle regroupe des permissions      |
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+Deux valeurs sont écrites en dur dans le code : le rôle des chefs d'équipe doit avoir le code `team_leader_wei`, et la permission `view` sur `validations` doit avoir l'identifiant `polviewvalidati`.
 
+## Lancer les tests
 
+Les tests automatiques du back ne sont pas encore écrits. En attendant :
 
-## Useful Commands
+- les [tests à la main](docs/test.md#tester-à-la-main) se font avec PowerShell et un serveur local ;
+- les tests E2E de `isati-website-VV` utilisent déjà ce serveur (`npm run test:e2e` dans le dépôt du front).
 
-| Command                                     | Description                                                              |
-| ------------------------------------------- | ------------------------------------------------------------------------ |
-| `./pocketbase serve`                        | Starts the server on `http://127.0.0.1:8090`                             |
-| `./pocketbase migrate collections`          | Creates a migration snapshot of the current collections                  |
-| `./pocketbase superuser upsert EMAIL PASS`  | Creates or updates a superuser                                           |
-| `npm run types` (in `isati-website`)        | Regenerates the frontend types from `pb_data/data.db` after a schema change |
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-## Project Structure
+## Organisation
 
 ```
-pb_hooks/          # JavaScript hooks: one file per collection, custom routes, crons
-├── utils/         # Shared helpers (permissions, mail, rooms, WEI…)
-└── views/         # Email HTML templates
-pb_migrations/     # Schema migrations
-pb_public/         # Static files served at /
-pb_data/           # Database and uploaded files (gitignored)
+pb_hooks/                    règles du serveur, un fichier par collection
+├── routes.pb.js             inscription, suppression de compte, WEI, équipes
+├── sync_rooms.pb.js         mise à jour des salles à la demande
+├── organigramme_member.pb.js  droits sur l'organigramme
+├── crons.pb.js              tâches automatiques
+├── utils/                   fonctions partagées (permissions, salles, mails...)
+└── views/                   modèles des mails
+pb_migrations/               structure de la base
+pb_public/                   fichiers servis tels quels
+pb_data/                     base et fichiers envoyés (non versionné)
+docs/test.md                 liste des tests
 ```
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+### Tâches automatiques
 
+| Tâche                     | Quand (UTC)       | Effet prévu                                                        |
+| ------------------------- | ----------------- | ------------------------------------------------------------------ |
+| `sync_rooms`              | Toutes les 15 min | Met à jour les salles                                              |
+| `cleanup_unverified`      | Toutes les heures | Supprime les comptes non vérifiés après 24 h                       |
+| `purge_proofs`            | 3 h               | Supprime les fichiers de preuve 7 jours après le WEI, sauf archivés |
+| `wei_leader_role_cleanup` | 4 h               | Retire le rôle de chef d'équipe 7 jours après le WEI               |
 
+## Licence
 
-## Roadmap
-
-- [ ] Clubs
-- [ ] BDE membership
-- [ ] Collaborative space for past exams
-- [ ] Home page (in progress)
-- [ ] Rooms (in progress)
-- [ ] Ongoing events
-- [ ] WEI feature code cleanup
-
-See the [open issues](https://github.com/BDE-ISATI/isati-backend/issues) for a full list of proposed features (and known issues).
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-## Contributing
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request against `main`
-
-### Top contributors:
-
-<a href="https://github.com/BDE-ISATI/isati-backend/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=BDE-ISATI/isati-backend" alt="contrib.rocks image" />
-</a>
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-## License
-
-Distributed under the GNU Affero General Public License v3. See `LICENSE` for more information.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-## Contact
-
-All contacts are listed on the home page of [isati.org](https://isati.org).
-
-Project Link: [https://github.com/BDE-ISATI/isati-backend](https://github.com/BDE-ISATI/isati-backend)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-## Acknowledgments
-
-* [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
-* [Shields.io](https://shields.io)
-* [contrib.rocks](https://contrib.rocks)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-[contributors-shield]: https://img.shields.io/github/contributors/BDE-ISATI/isati-backend.svg?style=for-the-badge
-[contributors-url]: https://github.com/BDE-ISATI/isati-backend/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/BDE-ISATI/isati-backend.svg?style=for-the-badge
-[forks-url]: https://github.com/BDE-ISATI/isati-backend/network/members
-[stars-shield]: https://img.shields.io/github/stars/BDE-ISATI/isati-backend.svg?style=for-the-badge
-[stars-url]: https://github.com/BDE-ISATI/isati-backend/stargazers
-[issues-shield]: https://img.shields.io/github/issues/BDE-ISATI/isati-backend.svg?style=for-the-badge
-[issues-url]: https://github.com/BDE-ISATI/isati-backend/issues
-[license-shield]: https://img.shields.io/github/license/BDE-ISATI/isati-backend.svg?style=for-the-badge
-[license-url]: https://github.com/BDE-ISATI/isati-backend/blob/main/LICENSE
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://fr.linkedin.com/company/bde-isati
-[PocketBase]: https://img.shields.io/badge/PocketBase-B8DBE4?style=for-the-badge&logo=pocketbase&logoColor=black
-[PocketBase-url]: https://pocketbase.io/
-[JavaScript]: https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black
-[JavaScript-url]: https://developer.mozilla.org/docs/Web/JavaScript
-[SQLite]: https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white
-[SQLite-url]: https://www.sqlite.org/
+Le serveur d'origine est développé par le [BDE ISATI](https://github.com/BDE-ISATI) et distribué sous licence GNU AGPL v3, voir [LICENSE](LICENSE). Ce fork garde la même licence.
