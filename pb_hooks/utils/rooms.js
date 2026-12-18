@@ -313,7 +313,10 @@ module.exports = {
   syncAllRooms,
   // Export pour les tests unitaires
   mergeCourses,
+  normalizeRoom,
   parisOffsetMinutes,
+  parseEvents,
   parseIcsDate,
+  splitLocations,
   toParis,
 }
