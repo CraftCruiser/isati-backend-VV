@@ -15,3 +15,15 @@ describe("toParis : heure d'hiver et heure d'été", () => {
     expect(toParis(utc("2026-12-31T23:30Z"))).toEqual({ day: "2027-01-01", hour: "00:30" })
   })
 })
+
+describe("toParis : minute exacte du chagement d'heure", () => {
+  it("passage à l'heure d'été (29 mars 2026)", () => {
+    expect(toParis(utc("2026-03-29T00:59Z")).hour).toBe("01:59") 
+    expect(toParis(utc("2026-03-29T01:00Z")).hour).toBe("03:00") 
+  })
+
+  it("passage à l'heure d'hiver (25 octobre 2026)", () => {
+    expect(toParis(utc("2026-10-25T00:59Z")).hour).toBe("02:59") 
+    expect(toParis(utc("2026-10-25T01:00Z")).hour).toBe("02:00") 
+  })
+})
