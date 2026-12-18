@@ -2,7 +2,7 @@ import { spawn } from "node:child_process"
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest"
 import { adminClient, createUser, newClient, PASSWORD } from "./helpers/pb.js"
 
-const MAILPIT = "http://127.0.0.1:8026"
+const MAILPIT = "http://127.0.0.1:8025"
 const SMTP_PORT = 1026
 
 let admin
@@ -10,7 +10,7 @@ let mailpit
 
 beforeAll(async () => {
   admin = await adminClient()
-  mailpit = spawn("mailpit", ["--listen=127.0.0.1:8026", `--smtp=127.0.0.1:${SMTP_PORT}`], { stdio: "ignore" })
+  mailpit = spawn("mailpit", ["--listen=127.0.0.1:8025", `--smtp=127.0.0.1:${SMTP_PORT}`], { stdio: "ignore" })
   await vi.waitFor(() => fetch(MAILPIT), { timeout: 10_000 })
 
   await admin.settings.update({
