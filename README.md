@@ -1,6 +1,7 @@
 <div align="center">
   <img src="pb_public/logo_2026.png" alt="Logo ISATI" width="160">
   <h1>Backend ISATI : projet V&V</h1>
+  <h3>Binôme : Victor Dessaigne et Corentin Dubus</h3>
 </div>
 
 Ce dépôt est un fork du [backend du site du BDE ISATI](https://github.com/BDE-ISATI/isati-backend), l'association étudiante de l'ESIR. Nous l'utilisons pour notre projet de validation et vérification : le but est d'ajouter des tests à un serveur qui n'en avait aucun.
