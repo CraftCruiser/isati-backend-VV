@@ -29,7 +29,7 @@ La liste complète, avec ce qui est fait et ce qui reste à faire, est dans [doc
 | ----------- | -------------------------------------------------------------------------------------- | ------------------------------- | ------------------- |
 | Unitaire    | Les calculs isolés : horaires des salles, délai entre deux changements de pseudo       | Vitest                          | Fait (89 tests)     |
 | Intégration | Les règles du serveur : comptes, mails, salles, organigramme, WEI, tâches automatiques | Vitest, SDK PocketBase, Mailpit | Fait (42 tests)     |
-| Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                   | Vitest, SDK PocketBase          | À faire             |
+| Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                   | Vitest, SDK PocketBase          | En cours (8 tests)  |
 
 Tous les tests se font en local, **jamais sur isati.org**.
 
@@ -96,7 +96,8 @@ Les tests unitaires n'ont besoin que de la première étape.
 | -------------------------------------------------- | ------------------------------------------------------- |
 | `npm test`                                         | Lance tous les tests                                    |
 | `npm run test:unit`                                | Lance seulement les tests unitaires                     |
-| `npm run test:integration`                         | Lance seulement les tests d'intégration                 |
+| `npm run test:integration`                         | Lance les tests d'intégration et de sécurité            |
+| `npx vitest run tests/integration/security`        | Lance seulement les tests de sécurité                   |
 | `npx vitest --project unit`                        | Relance les tests unitaires à chaque modification       |
 | `npx vitest run tests/integration/login.test.js`   | Lance un seul fichier                                   |
 
@@ -127,6 +128,7 @@ pb_public/                   fichiers servis tels quels
 pb_data/                     base et fichiers envoyés (non versionné)
 tests/unit/                  tests unitaires
 tests/integration/           tests d'intégration
+└── security/                tests de sécurité
 docs/test.md                 liste des tests
 ```
 
