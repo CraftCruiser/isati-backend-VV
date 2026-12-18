@@ -19,3 +19,18 @@ export function uniqueName(prefix = "user") {
   counter += 1
   return `${prefix}_${Date.now().toString(36)}_${counter}`
 }
+
+export const PASSWORD = "motdepasse123"
+
+export async function createUser(admin, champs = {}) {
+  const username = uniqueName()
+  return admin.collection("users").create({
+    username,
+    email: `${username}@univ-rennes.fr`,
+    emailVisibility: true,
+    password: PASSWORD,
+    passwordConfirm: PASSWORD,
+    verified: true,
+    ...champs,
+  })
+}

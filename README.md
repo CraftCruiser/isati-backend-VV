@@ -25,14 +25,13 @@ Le projet est séparé en deux dépôts :
 
 La liste complète, avec ce qui est fait et ce qui reste à faire, est dans [docs/test.md](docs/test.md).
 
-| Type        | Ce que l'on veut vérifier                                                                    | Outils                          | État    |
-| ----------- | -------------------------------------------------------------------------------------------- | ------------------------------- | ------- |
-| Unitaire    | Les calculs isolés : horaires des salles, délai entre deux changements de pseudo             | Vitest                          | Fait (89 tests) |
-| Intégration | Les règles du serveur : comptes, permissions, WEI, salles, organigramme, mails, tâches       | Vitest, SDK PocketBase, Mailpit | En cours (7 tests) |
-| Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                         | Vitest, SDK PocketBase          | À faire |
-| Performance | Le serveur tient la charge quand tout le monde se connecte pendant le WEI                    | k6                              | À faire |
+| Type        | Ce que l'on veut vérifier                                                              | Outils                          | État                |
+| ----------- | -------------------------------------------------------------------------------------- | ------------------------------- | ------------------- |
+| Unitaire    | Les calculs isolés : horaires des salles, délai entre deux changements de pseudo       | Vitest                          | Fait (89 tests)     |
+| Intégration | Les règles du serveur : comptes, mails, salles, organigramme, WEI, tâches automatiques | Vitest, SDK PocketBase, Mailpit | En cours (11 tests) |
+| Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                   | Vitest, SDK PocketBase          | À faire             |
 
-Les tests de sécurité et de performance se font en local ou sur un serveur de test, **jamais sur isati.org**.
+Tous les tests se font en local, **jamais sur isati.org**.
 
 ## Bugs trouvés
 
@@ -80,14 +79,36 @@ Deux valeurs sont écrites en dur dans le code : le rôle des chefs d'équipe do
 
 ## Lancer les tests
 
-Les tests unitaires n'ont pas besoin du serveur, seulement de [Node.js](https://nodejs.org/) 24 ou plus récent :
+À préparer une seule fois :
 
-```sh
-npm install
-npm test
-```
+1. Installer [Node.js](https://nodejs.org/) 24 ou plus récent, puis les dépendances :
 
-Les tests E2E de `isati-website-VV` utilisent aussi ce serveur (`npm run test:e2e` dans le dépôt du front).
+   ```sh
+   npm install
+   ```
+
+2. Mettre l'exécutable PocketBase à la racine du dépôt (étape 1 de l'[installation](#installation)).
+3. Installer [Mailpit](https://mailpit.axllent.org/docs/install/), qui reçoit les mails de test. Sous Windows : `winget install axllent.mailpit`, puis ouvrir un nouveau terminal.
+
+Les tests unitaires n'ont besoin que de la première étape.
+
+| Commande                                           | Effet                                                   |
+| -------------------------------------------------- | ------------------------------------------------------- |
+| `npm test`                                         | Lance tous les tests                                    |
+| `npm run test:unit`                                | Lance seulement les tests unitaires                     |
+| `npm run test:integration`                         | Lance seulement les tests d'intégration                 |
+| `npx vitest --project unit`                        | Relance les tests unitaires à chaque modification       |
+| `npx vitest run tests/integration/login.test.js`   | Lance un seul fichier                                   |
+
+Il n'y a rien d'autre à démarrer : les tests d'intégration lancent PocketBase et Mailpit avec une base vide, puis les arrêtent. Ils ne touchent pas à `pb_data/`.
+
+En cas de problème :
+
+- `spawn mailpit ENOENT` : Mailpit n'est pas installé, ou le terminal n'a pas été rouvert ;
+- `pocketbase.exe ENOENT` : l'exécutable PocketBase n'est pas à la racine du dépôt ;
+- port déjà utilisé : fermer le programme qui occupe le port 8091 (PocketBase), 8026 ou 1026 (Mailpit). Les tests E2E du front utilisent les mêmes ports, il ne faut pas les lancer en même temps.
+
+Les tests E2E sont dans `isati-website-VV` et utilisent aussi ce serveur (`npm run test:e2e` dans le dépôt du front).
 
 ## Organisation
 
@@ -103,6 +124,7 @@ pb_migrations/               structure de la base
 pb_public/                   fichiers servis tels quels
 pb_data/                     base et fichiers envoyés (non versionné)
 tests/unit/                  tests unitaires
+tests/integration/           tests d'intégration
 docs/test.md                 liste des tests
 ```
 
