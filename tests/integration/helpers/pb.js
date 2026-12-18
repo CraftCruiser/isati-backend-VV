@@ -34,3 +34,11 @@ export async function createUser(admin, champs = {}) {
     ...champs,
   })
 }
+
+
+export async function userClient(admin, champs = {}) {
+  const { email } = await createUser(admin, champs)
+  const pb = newClient()
+  await pb.collection("users").authWithPassword(email, PASSWORD)
+  return pb
+}

@@ -28,7 +28,7 @@ La liste complète, avec ce qui est fait et ce qui reste à faire, est dans [doc
 | Type        | Ce que l'on veut vérifier                                                              | Outils                          | État                |
 | ----------- | -------------------------------------------------------------------------------------- | ------------------------------- | ------------------- |
 | Unitaire    | Les calculs isolés : horaires des salles, délai entre deux changements de pseudo       | Vitest                          | Fait (89 tests)     |
-| Intégration | Les règles du serveur : comptes, mails, salles, organigramme, WEI, tâches automatiques | Vitest, SDK PocketBase, Mailpit | En cours (11 tests) |
+| Intégration | Les règles du serveur : comptes, mails, salles, organigramme, WEI, tâches automatiques | Vitest, SDK PocketBase, Mailpit | En cours (23 tests) |
 | Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                   | Vitest, SDK PocketBase          | À faire             |
 
 Tous les tests se font en local, **jamais sur isati.org**.
@@ -101,6 +101,8 @@ Les tests unitaires n'ont besoin que de la première étape.
 | `npx vitest run tests/integration/login.test.js`   | Lance un seul fichier                                   |
 
 Il n'y a rien d'autre à démarrer : les tests d'intégration lancent PocketBase et Mailpit avec une base vide, puis les arrêtent. Ils ne touchent pas à `pb_data/`.
+
+Le résultat affiche 1 test en « expected fail ». C'est normal : il décrit un [bug](#bugs-trouvés) que nous avons laissé. Si le bug est corrigé un jour, ce test échouera pour le signaler.
 
 En cas de problème :
 
