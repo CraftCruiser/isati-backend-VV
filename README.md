@@ -48,7 +48,7 @@ Les autres sont dans [docs/test.md](docs/test.md). Comme pour le front, nous ne 
 
 ## Installation
 
-1. Télécharger [PocketBase 0.39.11](https://github.com/pocketbase/pocketbase/releases/tag/v0.39.11) et mettre l'exécutable à la racine de ce dépôt (il n'est pas versionné).
+1. Télécharger [PocketBase 0.43.X](https://github.com/pocketbase/pocketbase/releases?q=v0.43) et mettre l'exécutable à la racine de ce dépôt (il n'est pas versionné).
 2. Créer un compte administrateur :
 
    ```sh
